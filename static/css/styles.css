@@ -1,39 +1,42 @@
 :root {
-  color-scheme: light;
-  --page-bg: #f7f8fc;
-  --card-bg: #fff;
-  --text: #1a1b20;
-  --muted: #686b75;
-  --border: #e3e5ed;
-  --primary: #b25e00; /* 文字/链接场景的橙色（#FFA500 在白底对比度不足 2:1，加深一档） */
-  --danger: #ba1a1a;
-  /* 品牌主色 #FFA500：覆盖 MDUI 默认紫色全套 token（filled/tonal 按钮、tab、focus 全部跟随）。
-     MDUI token 格式为 "r, g, b" 三元组（组件内部 rgb(var(...)) 包一层消费），不能写 hex */
-  --mdui-color-primary-light: 255, 165, 0;
-  --mdui-color-on-primary-light: 64, 45, 0;
-  --mdui-color-primary-container-light: 255, 221, 179;
-  --mdui-color-on-primary-container-light: 74, 40, 0;
-  --mdui-color-primary-dark: 255, 165, 0;
-  --mdui-color-on-primary-dark: 64, 45, 0;
-  --mdui-color-primary-container-dark: 107, 64, 0;
-  --mdui-color-on-primary-container-dark: 255, 221, 179;
-  font-family: 'Alibaba PuHuiTi', Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color-scheme: dark;
+  --page-bg: rgb(var(--mdui-color-background, 28, 27, 31));
+  --card-bg: rgb(var(--mdui-color-surface, 28, 27, 31));
+  --text: rgb(var(--mdui-color-on-background, 230, 225, 229));
+  --muted: rgb(var(--mdui-color-on-surface-variant, 202, 196, 208));
+  --border: rgb(var(--mdui-color-outline-variant, 73, 69, 79));
+  --primary: rgb(var(--mdui-color-primary));
+  --danger: #ffb4ab;
+  /* 主色由 app.js 的 mdui.setColorScheme('#ff9800') 生成，与壁纸站同一套色阶。 */
+  font-family: var(--fusion-pixel-font, "Microsoft YaHei", sans-serif);
 }
 
-/* 深色模式复用 MDUI 官方类名 mdui-theme-dark（html 上切换一个 class 即可让 MDUI 组件 tokens 同步变黑） */
-:root.mdui-theme-dark { color-scheme: dark; --page-bg: #111318; --card-bg: #1b1d23; --text: #e4e2e9; --muted: #bfc2cc; --border: #41434b; --primary: #FFA500; --danger: #ffb4ab; }
 * { box-sizing: border-box; }
 /* 29 种语言的下拉菜单超出屏幕：限制高度并可滚动（menu part 即内部 mdui-menu） */
-mdui-select::part(menu) { max-height: min(360px, 60vh); overflow-y: auto; }
-.material-icons { font-family: 'Material Icons'; font-size: 20px; line-height: 1; vertical-align: middle; }
+mdui-select::part(menu) { max-height: min(320px, 40vh); max-height: min(320px, 40dvh); overflow-y: auto; overscroll-behavior-y: contain; }
+/* 图标与壁纸站统一：Material Symbols Outlined，保留 material-icons 类名以兼容语言落地页 */
+.material-icons { font-family: 'Material Symbols Outlined'; font-weight: normal; font-style: normal; font-size: 20px; line-height: 1; letter-spacing: normal; text-transform: none; display: inline-block; white-space: nowrap; direction: ltr; font-feature-settings: 'liga'; -webkit-font-smoothing: antialiased; vertical-align: middle; }
+/* 图标按钮：40px 圆形，窄屏 36px（与壁纸站一致） */
+mdui-top-app-bar mdui-button[icon-only], mdui-button-icon { flex: 0 0 40px; width: 40px; min-width: 40px; max-width: 40px; height: 40px; padding: 0; margin: 0; --shape-corner: 50%; }
+mdui-top-app-bar mdui-button[icon-only]::part(button), mdui-button-icon::part(button) { width: 40px; min-width: 40px; max-width: 40px; height: 40px; padding: 0; margin: 0; border-radius: 50%; }
+.topbar-actions { display: flex; align-items: center; flex: 0 0 auto; gap: 4px; }
+mdui-top-app-bar mdui-button[icon-only] .material-symbols-outlined { width: 24px; height: 24px; font-size: 24px; overflow: hidden; }
 .spinning { animation: spin 1s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
-body { margin: 0; background: var(--page-bg); color: var(--text); }
-mdui-top-app-bar { --mdui-color-surface: var(--card-bg); }
-.page-shell { width: min(1180px, calc(100% - 32px)); margin: 28px auto 64px; }
-/* 设置弹窗标签页：品牌主色 + 单行可横向滑动（4 个长文字 tab 在窄屏下不换行不挤压） */
-.settings-tabs { --mdui-color-primary: 178, 94, 0; }
-:root.mdui-theme-dark .settings-tabs { --mdui-color-primary: 255, 165, 0; }
+/* 加载中：工作区内居中显示转圈动画 + 文案（世界数据库读取时出现，避免界面像卡死） */
+.loading-state { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; min-height: 220px; padding: 32px 16px; text-align: center; color: var(--muted); }
+.spinner { width: 34px; height: 34px; border: 3px solid var(--border); border-top-color: var(--primary); border-radius: 50%; animation: spin 1s linear infinite; }
+body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: var(--page-bg); color: var(--text); }
+mdui-top-app-bar { position: sticky; top: 0; display: flex; align-items: center; min-height: 72px; padding: 16px 34px; gap: 16px; background: var(--card-bg); }
+mdui-top-app-bar-title { min-width: 0; color: var(--primary); font-size: 23px; font-weight: 800; line-height: 1.2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+mdui-top-app-bar mdui-button[icon-only], mdui-top-app-bar mdui-button-icon, .language-dropdown { flex: 0 0 auto; }
+.language-menu { max-height: min(60vh, 360px); overflow-y: auto; overscroll-behavior: contain; }
+.page-shell { width: 100%; padding: 36px 34px; display: grid; gap: 16px; align-items: start; }
+.intro { margin: 0 0 26px; }
+.eyebrow { font-size: 12px; letter-spacing: 2px; font-weight: 700; color: rgb(var(--mdui-color-primary)); }
+.intro h1 { font-size: 38px; margin: 8px 0; line-height: 1.2; }
+.card-heading h2 { font-size: 1.3rem; margin-bottom: 6px; }
+/* 设置弹窗标签页：跟随全局色板 + 单行可横向滑动（4 个长文字 tab 在窄屏下不换行不挤压） */
 .settings-tabs::part(container) { flex-wrap: nowrap; overflow-x: auto; }
 .settings-tabs mdui-tab { flex-shrink: 0; white-space: nowrap; }
 .settings-panel { display: none; gap: 2px; margin-top: 8px; align-content: start; }
@@ -46,7 +49,7 @@ mdui-top-app-bar { --mdui-color-surface: var(--card-bg); }
 .service-option { display: flex; align-items: flex-start; gap: 12px; padding: 10px 4px; cursor: pointer; border-radius: 8px; }
 .service-option + .service-option { border-top: 1px solid var(--border); }
 .service-option mdui-radio { flex-shrink: 0; }
-.import-card, .group-card, .single-card, .export-card { padding: 22px; background: var(--card-bg); }
+.import-card, .group-card, .single-card, .export-card { display: block; width: 100%; min-width: 0; padding: 18px; background: var(--card-bg); }
 .card-heading, .group-header, .file-row, .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .toolbar-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .advanced-options { margin-top: 12px; }
@@ -61,6 +64,11 @@ h1, h2, h3 { overflow-wrap: anywhere; }
 .review-box summary strong { overflow-wrap: anywhere; }
 p, .muted { color: var(--muted); }
 .import-card > mdui-button { margin-top: 20px; }
+.import-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 20px; }
+.import-row mdui-button { margin-top: 0; }
+.target-langs { width: 100%; margin-top: 20px; display: grid; gap: 12px; }
+.target-langs[hidden] { display: none; }
+.target-langs mdui-select { width: 100%; }
 .workspace { display: grid; gap: 16px; }
 .group-list, .file-list { display: grid; gap: 10px; margin-top: 16px; }
 /* 批量整包：每个资源包一节，包名标题与分组卡片区分 */
@@ -92,9 +100,24 @@ p, .muted { color: var(--muted); }
 .export-grid + .toolbar { margin-top: 16px; }
 .stats { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
 .empty { padding: 30px; text-align: center; border: 1px dashed var(--border); border-radius: 12px; color: var(--muted); }
+/* 页脚：声明一行 + 链接一行（QQ群组、更多工具 固定在最前），链接统一常显下划线 */
+.site-footer {
+  width: 100%;
+  margin-top: auto;
+  text-align: center;
+  padding: 20px 34px;
+  font-size: 13px;
+  line-height: 1.7;
+  border-top: 1px solid rgb(var(--mdui-color-outline-variant));
+  color: rgb(var(--mdui-color-on-surface-variant));
+}
+.site-footer a, .footer-link { color: inherit; text-decoration: underline; }
+.footer-link { padding: 0; border: 0; background: none; font: inherit; cursor: pointer; }
+.footer-links { margin-top: 4px; }
+.footer-sep { margin: 0 .55em; }
 .danger { color: var(--danger); }
 /* 移动端 column 布局必须 nowrap：column+wrap 会让 Chrome 把后续子项排到右侧新列（预览框横移出屏幕＝"输入框跑外面"的根因）；stretch 让各子项占满行宽 */
-@media (max-width: 640px) { .page-shell { width: min(100% - 20px, 1180px); margin-top: 14px; } .card-heading { align-items: flex-start; flex-direction: column; } .file-row { align-items: stretch; flex-direction: column; flex-wrap: nowrap; } }
+@media (max-width: 640px) { .page-shell { padding: 20px 16px; gap: 16px; } .intro { margin-bottom: 16px; } .intro h1 { font-size: 26px; margin: 4px 0; } mdui-top-app-bar { padding: 12px 16px; } mdui-top-app-bar-title { font-size: 18px; } mdui-button-icon { flex-basis: 36px; width: 36px; min-width: 36px; max-width: 36px; height: 36px; } mdui-button-icon::part(button) { width: 36px; min-width: 36px; max-width: 36px; height: 36px; } .card-heading { align-items: flex-start; flex-direction: column; } .file-row { align-items: stretch; flex-direction: column; flex-wrap: nowrap; } }
 /* 设置弹窗：小屏网页内全屏，大屏居中窗口 */
 @media (max-width: 640px) { #settings-dialog::part(panel) { width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; border-radius: 0; margin: 0; } }
 /* 术语表编辑行：原文/译文并排，窄屏收缩不换行（避免 column+wrap 横移问题） */
@@ -104,7 +127,7 @@ p, .muted { color: var(--muted); }
 .glossary-row mdui-text-field { flex: 1; min-width: 0; }
 .glossary-arrow { flex-shrink: 0; }
 /* 单文件工作区：语言/整包卡片与键值对编辑 */
-.lang-card, .archive-card, .results-card { padding: 22px; background: var(--card-bg); }
+.lang-card, .archive-card, .results-card { display: block; width: 100%; min-width: 0; padding: 18px; background: var(--card-bg); }
 .workspace .card-title { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
 .workspace .card-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .archive-summary { display: grid; gap: 8px; color: var(--muted); overflow-wrap: anywhere; }
@@ -113,6 +136,8 @@ p, .muted { color: var(--muted); }
 .pair-key { flex: 0 1 320px; min-width: 0; font-family: ui-monospace, Consolas, monospace; font-size: .85rem; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .pair-value { flex: 1; min-width: 0; padding: 7px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--page-bg); color: var(--text); font: inherit; }
 .pair-value:focus { outline: none; border-color: var(--primary); }
+/* 只读预览（世界深层文本）：用 span 呈现同款外观，允许任意断行，不可编辑 */
+.pair-value.readonly { display: block; cursor: default; overflow-wrap: anywhere; }
 /* 翻译结果列表：每种语言一个可折叠块 */
 .results-list { display: grid; gap: 10px; }
 .result-block { border: 1px solid var(--border); border-radius: 12px; min-width: 0; }
@@ -123,3 +148,17 @@ p, .muted { color: var(--muted); }
 /* 多语言打包下载行：文件名输入框 + 按钮 */
 .bundle-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .bundle-row mdui-text-field { width: 260px; max-width: 100%; }
+
+/* 与壁纸生成器保持一致：小屏整站缩到 94%，zoom 只改显示尺寸，不影响导出文件的像素。
+   设置弹窗在小屏铺满视口时取消整页缩放，避免右侧和下方留白。 */
+@media (max-width: 720px) {
+  html { zoom: .94; }
+  html:has(#settings-dialog[open]) { zoom: 1; }
+  mdui-top-app-bar { min-height: 56px; padding: 10px 12px; gap: 10px; }
+  mdui-top-app-bar-title { font-size: 18px; }
+  mdui-top-app-bar mdui-button[icon-only] { flex-basis: 36px; width: 36px; min-width: 36px; max-width: 36px; height: 36px; }
+  mdui-top-app-bar mdui-button[icon-only]::part(button) { width: 36px; min-width: 36px; max-width: 36px; height: 36px; }
+  mdui-top-app-bar mdui-button[icon-only] .material-symbols-outlined { width: 20px; height: 20px; font-size: 20px; }
+
+  .site-footer { padding: 14px 12px; font-size: 12px; }
+}

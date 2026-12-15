@@ -1,0 +1,10 @@
+# 本地测试与临时产物（不上传）
+check.mjs
+serve.mjs
+.screenshots/
+.trae/
+.trae-html-share-packages/
+
+# 打包产物
+*.7z
+*.zip

@@ -1,17 +1,68 @@
-/* 阿里巴巴普惠体 3.0（55 Regular）：CDN 引用 */
+/* 界面字体：fusion-pixel 像素字体，按当前界面语言的区域字形切换。
+   html[data-font-lang] 由 i18n.js 在语言初始化与切换时写入：
+   ja → ja 字形；zh_hant / yue / lzh → zh_hant 字形；
+   ko → 简体字形 + 系统韩文字体；zh_hans、lzh_hans 与列表外的语言 → zh_hans 字形（简体兜底）。 */
+
+/* ---- 主字体 ---- */
 @font-face {
-  font-family: 'Alibaba PuHuiTi';
-  src: url('https://cdn.jsdmirror.com/gh/nkqa/homepage@main/static/fonts/AlibabaPuHuiTi-3-55-Regular.woff2') format('woff2');
-  font-weight: 400;
-  font-style: normal;
+  font-family: 'FusionPixelJA';
+  src: url('https://cdn.jsdmirror.com/gh/nkqa/homepage@main/static/fonts/fusion-pixel-12px-proportional-ja.ttf.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'FusionPixelHans';
+  src: url('https://cdn.jsdmirror.com/gh/nkqa/homepage@main/static/fonts/fusion-pixel-12px-proportional-zh_hans.otf.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'FusionPixelHant';
+  src: url('https://cdn.jsdmirror.com/gh/nkqa/homepage@main/static/fonts/fusion-pixel-12px-proportional-zh_hant.otf.woff2') format('woff2');
   font-display: swap;
 }
 
-/* 阿里巴巴普惠体 3.0（55 RegularL3 紧排变体）：CDN 引用 */
+/* ---- 回退字体：主字体缺字时补全汉字与假名 ---- */
 @font-face {
-  font-family: 'Alibaba PuHuiTi';
-  src: url('https://cdn.jsdmirror.com/gh/nkqa/homepage@main/static/fonts/AlibabaPuHuiTi-3-55-RegularL3.woff2') format('woff2');
-  font-weight: 400;
-  font-style: normal;
+  font-family: 'FusionFallbackJA';
+  src: url('https://cdn.jsdmirror.com/gh/nkqa/homepage@main/static/fonts/Unifont-JP.woff2') format('woff2');
   font-display: swap;
+}
+@font-face {
+  font-family: 'FusionFallbackHans';
+  src: url('https://cdn.jsdmirror.com/gh/nkqa/homepage@main/static/fonts/Unifont-T.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'FusionFallbackHant';
+  src: url('https://cdn.jsdmirror.com/gh/nkqa/homepage@main/static/fonts/Unifont.woff2') format('woff2');
+  font-display: swap;
+}
+
+/* 默认（未写入 data-font-lang 或语言不在列表内）走简体字形，避免首屏闪回系统字体。 */
+:root {
+  --fusion-pixel-font: 'FusionPixelHans', 'FusionFallbackHans', "Microsoft YaHei", sans-serif;
+}
+:root[data-font-lang="ja"] {
+  --fusion-pixel-font: 'FusionPixelJA', 'FusionFallbackJA', "Microsoft YaHei", sans-serif;
+}
+:root[data-font-lang="zh_hant"], :root[data-font-lang="yue"], :root[data-font-lang="lzh"] {
+  --fusion-pixel-font: 'FusionPixelHant', 'FusionFallbackHant', "Microsoft YaHei", sans-serif;
+}
+:root[data-font-lang="zh_hans"], :root[data-font-lang="lzh_hans"] {
+  --fusion-pixel-font: 'FusionPixelHans', 'FusionFallbackHans', "Microsoft YaHei", sans-serif;
+}
+/* 韩语：像素字体与回退字体都没有谚文字形，交给系统韩文字体渲染。 */
+:root[data-font-lang="ko"] {
+  --fusion-pixel-font: 'FusionPixelHans', 'FusionFallbackHans', 'Malgun Gothic', "Microsoft YaHei", sans-serif;
+}
+
+/* 界面正文应用像素字体。
+   像素字体没有多级字重，固定 normal 防止浏览器合成加粗导致字形发虚；
+   Material Icons 与等宽代码各自声明 font-family，不受影响。 */
+body {
+  font-family: var(--fusion-pixel-font);
+  font-weight: normal;
+}
+button, input, textarea, select {
+  font-family: var(--fusion-pixel-font);
+  font-weight: normal;
 }

@@ -1,31 +1,24 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" class="mdui-theme-dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>我的世界基岩版语言键值翻译器</title>
-  <meta name="description" content="我的世界基岩版语言键值翻译器：纯前端在线工具，上传 mcpack / mcaddon / mcworld / mctemplate / zip 或 lang / txt 语言文件，自动识别 texts 文件夹、manifest.json、NPC 对话与脚本文本，一键翻译为 29 种官方语言，支持译文校对与打包下载，全程浏览器本地处理。">
-  <meta name="keywords" content="我的世界,Minecraft,基岩版,Bedrock,语言文件翻译,lang 文件,mcpack,mcaddon,mcworld,mctemplate,资源包汉化,世界翻译,NPC 对话,manifest.json,texts 文件夹,languages.json,在线翻译工具,纯前端">
-  <meta name="theme-color" content="#FFA500">
-  <meta name="theme-color" content="#111318" media="(prefers-color-scheme: dark)">
+  <title>Minecraft基岩版语言键值翻译器 - Minecraft(我的世界)MCNeko中文论坛</title>
+  <meta name="description" content="Minecraft基岩版语言键值翻译器：纯前端在线工具，上传 mcpack / mcaddon / mcworld / mctemplate / zip 或 lang / txt 语言文件，自动识别 texts 文件夹、manifest.json、NPC 对话与脚本文本，一键翻译为 29 种官方语言，支持译文校对与打包下载，全程浏览器本地处理。">
+  <meta name="keywords" content="Minecraft,Minecraft,基岩版,Bedrock,语言文件翻译,lang 文件,mcpack,mcaddon,mcworld,mctemplate,资源包汉化,世界翻译,NPC 对话,manifest.json,texts 文件夹,languages.json,在线翻译工具,纯前端">
+  <meta name="theme-color" content="#201b16">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="我的世界基岩版语言键值翻译器">
+  <meta property="og:title" content="Minecraft基岩版语言键值翻译器 - Minecraft(我的世界)MCNeko中文论坛">
   <meta property="og:description" content="上传 Minecraft 基岩版资源包、世界或语言键值文件，自动识别文本并翻译成 29 种官方语言，支持校对与打包下载，全程本地处理。">
   <meta property="og:site_name" content="MCNeko-Forum">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌐</text></svg>">
-  <script type="text/javascript">
-    (function(c,l,a,r,i,t,y){
-        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-    })(window, document, "clarity", "script", "o11hourj5x");
-  </script>
+  <script src="/static/js/clarity.js"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
-    "name": "我的世界基岩版语言键值翻译器",
-    "url": "https://github.com/MCNeko-Forum/minecraft-resource-lang-key-translator",
+    "name": "Minecraft基岩版语言键值翻译器",
+    "url": "https://github.com/MCNeko-Forum/mclkt",
     "applicationCategory": "UtilityApplication",
     "operatingSystem": "Web",
     "inLanguage": "zh-CN",
@@ -34,84 +27,132 @@
   }
   </script>
   <link rel="stylesheet" href="https://cdn.jsdmirror.com/npm/mdui@2/mdui.css">
-  <link rel="stylesheet" href="https://cdn.jsdmirror.com/npm/material-icons@1.13.12/iconfont/material-icons.css">
+  <link rel="stylesheet" href="https://gstatic.aby.pub/css2?family=Material+Symbols+Outlined:FILL@0..1&display=swap">
+  <script src="https://cdn.jsdmirror.com/npm/mdui@2/mdui.global.js"></script>
+  <script>mdui.setColorScheme('#ff9800');</script>
   <link rel="stylesheet" href="./static/css/styles.css">
   <link rel="stylesheet" href="./static/css/fonts.css">
-  <script src="https://cdn.jsdmirror.com/npm/mdui@2/mdui.global.js"></script>
   <script src="https://cdn.jsdmirror.com/npm/jszip@3.10.1/dist/jszip.min.js"></script>
   <script src="https://cdn.jsdmirror.com/gh/xnx3/translate@master/translate.js/translate.js"></script>
 </head>
 <body>
   <mdui-top-app-bar>
-    <mdui-top-app-bar-title>基岩版语言键值翻译器</mdui-top-app-bar-title>
-    <mdui-button-icon id="settings-toggle" aria-label="设置"><span class="material-icons" aria-hidden="true">settings</span></mdui-button-icon>
-    <mdui-button-icon id="theme-toggle" aria-label="切换深色模式"><span class="material-icons" aria-hidden="true">dark_mode</span></mdui-button-icon>
+    <mdui-top-app-bar-title data-i18n="barTitle">基岩版语言键值翻译器</mdui-top-app-bar-title>
+    <div class="topbar-actions">
+      <mdui-dropdown class="language-dropdown">
+        <mdui-button slot="trigger" variant="text" icon-only aria-label="语言：简体中文"><mdui-tooltip content="语言：简体中文"><span class="material-symbols-outlined" aria-hidden="true">translate</span></mdui-tooltip></mdui-button>
+      <mdui-menu class="language-menu" selects="single" value="zh_hans">
+        <mdui-menu-item value="zh_hans">简体中文</mdui-menu-item>
+        <mdui-menu-item value="zh_meme">梗体中文</mdui-menu-item>
+        <mdui-menu-item value="zh_hant">繁體中文</mdui-menu-item>
+        <mdui-menu-item value="yue">粵語</mdui-menu-item>
+        <mdui-menu-item value="lzh">文言</mdui-menu-item>
+        <mdui-menu-item value="lzh_hans">简体文言</mdui-menu-item>
+        <mdui-menu-item value="ja">日本語</mdui-menu-item>
+        <mdui-menu-item value="ko">한국어</mdui-menu-item>
+        <mdui-menu-item value="en_us">English (US)</mdui-menu-item>
+        <mdui-menu-item value="ru">Русский</mdui-menu-item>
+        <mdui-menu-item value="id">Bahasa Indonesia</mdui-menu-item>
+        <mdui-menu-item value="de">Deutsch</mdui-menu-item>
+      </mdui-menu>
+      </mdui-dropdown>
+      <mdui-button id="settings-toggle" variant="text" icon-only aria-label="设置" data-i18n-aria-label="settings"><mdui-tooltip content="设置" data-i18n-content="settings"><span class="material-symbols-outlined" aria-hidden="true">settings</span></mdui-tooltip></mdui-button>
+    </div>
   </mdui-top-app-bar>
 
   <main class="page-shell">
-    <mdui-card class="import-card">
-      <div class="card-heading"><div><h1>导入文件</h1><p>一次上传一个文件：支持 .lang / .txt 语言文件、.mcpack / .mcaddon / .zip 资源包、.mcworld / .mctemplate 世界文件。</p></div><mdui-chip>本地优先</mdui-chip></div>
+    <div class="intro">
+      <div>
+        <div class="eyebrow">MINECRAFT LANG KEY TRANSLATOR</div>
+        <h1 data-i18n="barTitle">基岩版语言键值翻译器</h1>
+      </div>
+    </div>
+    <mdui-card class="import-card" variant="outlined">
+      <div class="card-heading"><div><h2 data-i18n="importTitle">导入文件</h2><p data-i18n="importHint">一次上传一个文件：支持 .lang / .txt 语言文件、.mcpack / .mcaddon / .zip 资源包、.mcworld / .mctemplate 世界文件。</p></div><mdui-chip data-i18n="localFirst">本地优先</mdui-chip></div>
       <input id="file-input" type="file" accept=".lang,.txt,.mcpack,.mcaddon,.zip,.mcworld,.mctemplate" hidden>
-      <mdui-button id="file-pick" variant="filled"><span class="material-icons" aria-hidden="true">upload_file</span>选择文件</mdui-button>
-      <span id="file-count" class="muted">尚未选择文件</span>
+      <div class="import-row">
+        <mdui-button id="file-pick" variant="filled"><span class="material-icons" aria-hidden="true">upload_file</span><span data-i18n="chooseFile">选择文件</span></mdui-button>
+        <span id="file-count" class="muted">尚未选择文件</span>
+      </div>
+      <div class="target-langs">
+        <mdui-select id="source-lang" label="源语言" data-i18n-label="sourceLanguageLabel"></mdui-select>
+        <mdui-select id="target-lang" label="目标语言（一次翻译一种）" data-i18n-label="targetLanguageLabel"></mdui-select>
+      </div>
     </mdui-card>
     <div id="workspace" class="workspace"></div>
   </main>
 
+  <footer class="site-footer">
+    <div><span data-i18n="footerFirst">声明：本站与微软公司和 Mojang 无任何从属关系</span></div>
+    <div class="footer-links">
+      <a href="https://qm.qq.com/q/ToZtPXNRGS" target="_blank" rel="noopener noreferrer" data-i18n="qqGroup">QQ群组</a>
+      <span class="footer-sep" aria-hidden="true">|</span>
+      <a href="/tools/" data-i18n="moreTools">更多工具</a>
+      <span class="footer-sep" aria-hidden="true">|</span>
+      <a href="https://github.com/MCNeko-Forum/mclkt" target="_blank" rel="noopener noreferrer" data-i18n="github">GitHub</a>
+    </div>
+  </footer>
+
   <mdui-dialog id="overwrite-dialog" close-on-overlay-click>
-    <span slot="headline">覆盖当前文件？</span>
+    <span slot="headline" data-i18n="overwriteHeadline">覆盖当前文件？</span>
     <div id="overwrite-text">当前已有文件，是否覆盖？未保存的修改将会丢失。</div>
-    <mdui-button slot="action" variant="text" id="overwrite-cancel">取消</mdui-button>
-    <mdui-button slot="action" variant="filled" id="overwrite-confirm">覆盖</mdui-button>
+    <mdui-button slot="action" variant="text" id="overwrite-cancel" data-i18n="cancel">取消</mdui-button>
+    <mdui-button slot="action" variant="filled" id="overwrite-confirm" data-i18n="overwrite">覆盖</mdui-button>
+  </mdui-dialog>
+  <mdui-dialog id="lang-confirm-dialog" close-on-overlay-click>
+    <span slot="headline" data-i18n="existingHeadline">资源包已包含部分目标语言</span>
+    <div slot="description" id="lang-confirm-list"></div>
+    <mdui-button slot="action" variant="text" id="lang-confirm-cancel" data-i18n="cancel">取消</mdui-button>
+    <mdui-button slot="action" variant="filled" id="lang-confirm-ok" data-i18n="continueTranslate">继续翻译</mdui-button>
   </mdui-dialog>
   <mdui-dialog id="settings-dialog" close-on-overlay-click close-on-esc>
-    <span slot="headline">设置</span>
+    <span slot="headline" data-i18n="settingsHeadline">设置</span>
     <mdui-tabs id="settings-tabs" value="service" class="settings-tabs">
-      <mdui-tab value="service">翻译服务</mdui-tab>
-      <mdui-tab value="scope">翻译范围</mdui-tab>
-      <mdui-tab value="glossary">翻译术语</mdui-tab>
-      <mdui-tab value="about">关于</mdui-tab>
+      <mdui-tab value="service" data-i18n="tabService">翻译服务</mdui-tab>
+      <mdui-tab value="scope" data-i18n="tabScope">翻译范围</mdui-tab>
+      <mdui-tab value="glossary" data-i18n="tabGlossary">翻译术语</mdui-tab>
+      <mdui-tab value="about" data-i18n="tabAbout">关于</mdui-tab>
 
       <mdui-tab-panel slot="panel" value="service" class="settings-panel">
         <mdui-radio-group id="service-choice" value="client.edge">
-          <label class="service-option"><mdui-radio value="client.edge"></mdui-radio><span><strong>微软 Edge 接口（推荐）</strong><br><span class="muted">浏览器直连微软翻译，免服务器，速度快</span></span></label>
-          <label class="service-option"><mdui-radio value="translate.service"></mdui-radio><span><strong>开源公共服务</strong><br><span class="muted">api.translate.zvo.cn，负载高时易故障</span></span></label>
+          <label class="service-option"><mdui-radio value="client.edge"></mdui-radio><span><strong data-i18n="serviceEdgeTitle">微软 Edge 接口（推荐）</strong><br><span class="muted" data-i18n="serviceEdgeDesc">浏览器直连微软翻译，免服务器，速度快</span></span></label>
+          <label class="service-option"><mdui-radio value="translate.service"></mdui-radio><span><strong data-i18n="servicePublicTitle">开源公共服务</strong><br><span class="muted" data-i18n="servicePublicDesc">api.translate.zvo.cn，负载高时易故障</span></span></label>
         </mdui-radio-group>
       </mdui-tab-panel>
 
       <mdui-tab-panel slot="panel" value="scope" class="settings-panel">
-        <div class="scope-row"><span>语言文件（.lang / .txt）</span><mdui-switch data-scope="lang"></mdui-switch></div>
-        <div class="scope-row"><span>资源包信息（manifest.json）</span><mdui-switch data-scope="manifest"></mdui-switch></div>
-        <div class="scope-row"><span>世界：告示牌文本</span><mdui-switch data-scope="signs" disabled></mdui-switch></div>
-        <div class="scope-row"><span>世界：书与成书</span><mdui-switch data-scope="books" disabled></mdui-switch></div>
-        <div class="scope-row"><span>世界：自定义名称（实体与命名物品）</span><mdui-switch data-scope="customNames" disabled></mdui-switch></div>
-        <div class="scope-row"><span>世界：杂项（世界名称、命令方块、计分板）</span><mdui-switch data-scope="misc"></mdui-switch></div>
-        <div class="scope-row"><span>NPC 对话（dialogue 文件）</span><mdui-switch data-scope="npc"></mdui-switch></div>
-        <div class="scope-row"><span>脚本（scripts 内的文本字符串）</span><mdui-switch data-scope="scripts"></mdui-switch></div>
-        <p class="muted scope-note">告示牌、书、自定义名称、命令方块、计分板存放在世界的 LevelDB 数据库（db/ 文件夹）中，浏览器无法安全改写，暂不支持；当前世界翻译支持世界名称（level.dat 与 levelname.txt）</p>
+        <div class="scope-row"><span data-i18n="scopeLang">语言文件（.lang / .txt）</span><mdui-switch data-scope="lang"></mdui-switch></div>
+        <div class="scope-row"><span data-i18n="scopeManifest">资源包信息（manifest.json）</span><mdui-switch data-scope="manifest"></mdui-switch></div>
+        <div class="scope-row"><span data-i18n="scopeSigns">世界：告示牌文本</span><mdui-switch data-scope="signs"></mdui-switch></div>
+        <div class="scope-row"><span data-i18n="scopeBooks">世界：书与成书</span><mdui-switch data-scope="books"></mdui-switch></div>
+        <div class="scope-row"><span data-i18n="scopeCustomNames">世界：自定义名称（实体与命名物品）</span><mdui-switch data-scope="customNames"></mdui-switch></div>
+        <div class="scope-row"><span data-i18n="scopeMisc">世界：杂项（世界名称、命令方块、计分板）</span><mdui-switch data-scope="misc"></mdui-switch></div>
+        <div class="scope-row"><span data-i18n="scopeNpc">NPC 对话（dialogue 文件）</span><mdui-switch data-scope="npc"></mdui-switch></div>
+        <div class="scope-row"><span data-i18n="scopeScripts">脚本（scripts 内的文本字符串）</span><mdui-switch data-scope="scripts"></mdui-switch></div>
+        <p class="muted scope-note" data-i18n="scopeNote">告示牌、书、自定义名称、命令方块、计分板存放在世界的 LevelDB 数据库（db/ 文件夹）中，浏览器无法安全改写，暂不支持；当前世界翻译支持世界名称（level.dat 与 levelname.txt）</p>
       </mdui-tab-panel>
 
       <mdui-tab-panel slot="panel" value="glossary" class="settings-panel">
-        <div class="scope-row"><span>官方 Minecraft 术语（zh_CN，词语级匹配）</span><mdui-switch data-scope="officialGlossary"></mdui-switch></div>
-        <p class="muted scope-note">官方术语提取自 Mojang bedrock-samples，仅在目标语言为简体中文时生效；下方自定义术语优先于官方术语，保存在本浏览器中</p>
+        <div class="scope-row"><span data-i18n="officialGlossaryTitle">官方 Minecraft 术语（全语言，词语级匹配）</span><mdui-switch data-scope="officialGlossary"></mdui-switch></div>
+        <p class="muted scope-note" data-i18n="glossaryNote">官方术语提取自 Mojang bedrock-samples，覆盖 29 种语言，翻译到任意目标语言时自动匹配对应术语；下方自定义术语优先于官方术语，保存在本浏览器中</p>
         <div id="glossary-list"></div>
-        <mdui-button variant="tonal" id="glossary-add"><span class="material-icons" aria-hidden="true">add</span>添加术语</mdui-button>
+        <mdui-button variant="tonal" id="glossary-add"><span class="material-icons" aria-hidden="true">add</span><span data-i18n="addTerm">添加术语</span></mdui-button>
       </mdui-tab-panel>
 
       <mdui-tab-panel slot="panel" value="about" class="settings-panel">
         <div class="info-list">
-          <p>基岩版语言键值翻译器：纯前端网页工具，上传 Minecraft 基岩版资源包、世界文件或语言键值文件，自动识别文本内容并翻译成目标语言。</p>
-          <p>翻译服务由 <a href="https://github.com/xnx3/translate" target="_blank" rel="noopener">xnx3/translate</a> 提供；界面基于 MDUI 2.x；所有文件处理均在浏览器本地完成，不上传服务器。</p>
-          <p>支持 29 种基岩版官方语言；格式代码（§）可保留或删除；翻译结果支持校对修改后导出，languages.json 自动同步。</p>
-          <p>本项目仓库：<a href="https://github.com/MCNeko-Forum/minecraft-resource-lang-key-translator" target="_blank" rel="noopener">MCNeko-Forum/minecraft-resource-lang-key-translator</a></p>
-          <p>开源协议：<a href="https://opensource.org/license/mit" target="_blank" rel="noopener">MIT License</a></p>
+          <p data-i18n="aboutIntro">基岩版语言键值翻译器：纯前端网页工具，上传 Minecraft 基岩版资源包、世界文件或语言键值文件，自动识别文本内容并翻译成目标语言。</p>
+          <p><span data-i18n="aboutServicePrefix">翻译服务由 </span><a href="https://github.com/xnx3/translate" target="_blank" rel="noopener">xnx3/translate</a><span data-i18n="aboutServiceSuffix"> 提供；界面基于 MDUI 2.x；所有文件处理均在浏览器本地完成，不上传服务器。</span></p>
+          <p data-i18n="aboutSupport">支持 29 种基岩版官方语言；格式代码（§）可保留或删除；翻译结果支持校对修改后导出，languages.json 自动同步。</p>
+          <p><span data-i18n="aboutRepoPrefix">本项目仓库：</span><a href="https://github.com/MCNeko-Forum/mclkt" target="_blank" rel="noopener">MCNeko-Forum/mclkt</a></p>
+          <p><span data-i18n="aboutLicensePrefix">开源协议：</span><a href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener">Apache License 2.0</a></p>
         </div>
       </mdui-tab-panel>
     </mdui-tabs>
-    <mdui-button slot="action" variant="text" id="settings-close">关闭</mdui-button>
+    <mdui-button slot="action" variant="text" id="settings-close" data-i18n="close">关闭</mdui-button>
   </mdui-dialog>
   <mdui-snackbar id="snackbar"></mdui-snackbar>
-  <script src="./static/js/glossary-official.js"></script>
-  <script src="./static/js/app.js"></script>
+  <script src="./static/js/glossary-official.js?v=2"></script>
+  <script type="module" src="./static/js/app.js?v=21"></script>
 </body>
 </html>

@@ -2,7 +2,7 @@
 
 纯前端网页工具：上传 Minecraft 基岩版资源包或语言键值文件，自动识别 `texts` 文件夹并翻译成目标语言。所有文件处理均在浏览器本地完成，不上传服务器。
 
-**在线使用**：直接用浏览器打开 `index.html` 即可（需联网加载 CDN 依赖与翻译服务）。
+**在线使用**：<https://www.mcneko.com/tools/rp-translator/>（也可将本仓库静态文件部署到任意 HTTP/HTTPS 服务器访问；需联网加载 CDN 依赖与翻译服务）。
 
 ## 功能
 
@@ -24,26 +24,17 @@
 ## 目录结构
 
 ```
-├── index.html          # 页面结构（4 个模式 + 信息页）
-├── check.mjs           # 最小自检脚本（node check.mjs）
+├── index.html          # 页面结构
 ├── 需求文档.md          # 需求规格
 └── static/
-    ├── js/app.js       # 全部逻辑
+    ├── js/             # app.js 入口及各功能模块（core / load / translate / export / ui / world / i18n）
     └── css/            # styles.css / fonts.css
 ```
 
-## 自检
-
-```bash
-node check.mjs
-```
-
-验证语言表完整性（29 种语言与映射一致）、翻译限流、格式代码占位符还原、清单同步、UI 关键元素与引用路径等。
-
 ## 本仓库
 
-<https://github.com/MCNeko-Forum/minecraft-resource-lang-key-translator>
+<https://github.com/MCNeko-Forum/mclkt>
 
 ## 开源协议
 
-[MIT License](./LICENSE)
+[Apache License 2.0](./LICENSE)
