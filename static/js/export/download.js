@@ -1,7 +1,6 @@
 import { t } from '../i18n/i18n.js';
 import { state } from '../core/state.js';
 import { snackbar } from '../core/dom.js';
-import { BEDROCK_LANGUAGES } from '../core/constants.js';
 import { normalizeLanguage } from '../lang/helpers.js';
 import { stripExt, exportLangText } from '../load/parse-text.js';
 import { buildLevelDat } from '../load/leveldat.js';
@@ -130,17 +129,24 @@ export async function buildArchiveBlob(snap) {
   }
 
   // languages.json：游戏语言菜单依赖它识别新语言文件，登记目标语言；包内缺失时新建
-  // 每个 texts 目录各写一份，与语言文件同目录（mcaddon 为 {包文件夹名}/texts/languages.json，不能落到压缩包根目录）
+  // 格式为语言码数组（["en_US","zh_CN"]），每个 texts 目录各写一份，与语言文件同目录
+  // （mcaddon 为 {包文件夹名}/texts/languages.json，不能落到压缩包根目录）
   if (snap.langFiles.length) {
     const textsDirs = new Set(snap.langFiles.map((lf) => lf.path.slice(0, lf.path.lastIndexOf('/') + 1)));
     for (const dir of textsDirs) {
       const target = `${dir}languages.json`;
       // 大小写不敏感匹配已有 languages.json，保留原文件名写回
       const entry = Object.values(zip.files).find((f) => !f.dir && f.name.toLowerCase() === target.toLowerCase());
-      let langs = {};
-      if (entry) { try { langs = JSON.parse(await entry.async('text')) || {}; } catch {} }
-      if (!langs[snap.lang]) langs[snap.lang] = BEDROCK_LANGUAGES[snap.lang] || snap.lang;
-      zip.file(entry ? entry.name : target, JSON.stringify(langs));
+      let langs = [];
+      if (entry) {
+        try {
+          const parsed = JSON.parse(await entry.async('text'));
+          if (Array.isArray(parsed)) langs = parsed.filter((code) => typeof code === 'string');
+          else if (parsed && typeof parsed === 'object') langs = Object.keys(parsed); // 兼容旧版误写的对象格式
+        } catch {}
+      }
+      if (!langs.some((code) => normalizeLanguage(code) === snap.lang)) langs.push(snap.lang);
+      zip.file(entry ? entry.name : target, JSON.stringify(langs, null, 2));
     }
   }
 
