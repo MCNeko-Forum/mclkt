@@ -12,7 +12,7 @@ export function renderLoading(text) {
   if (!workspace) return;
   workspace.innerHTML = `
     <div class="loading-state" role="status" aria-live="polite">
-      <span class="spinner" aria-hidden="true"></span>
+      <mdui-circular-progress class="spinner" aria-hidden="true"></mdui-circular-progress>
       <span>${escapeHtml(text)}</span>
     </div>`;
 }
@@ -45,7 +45,7 @@ export function renderWorkspace() {
           ${item.entries.filter(e => e.type === 'pair').map((e, i) => `
             <div class="pair-row">
               <code class="pair-key">${escapeHtml(e.key)}</code>
-              <input type="text" class="pair-value" data-index="${i}" value="${escapeHtml(e.value)}">
+              <mdui-text-field class="pair-value" variant="outlined" data-index="${i}" value="${escapeHtml(e.value)}"></mdui-text-field>
             </div>
           `).join('')}
         </div>
@@ -63,23 +63,25 @@ export function renderWorkspace() {
           </div>
           <div class="results-list">
             ${item.translations.map((translation, i) => `
-              <details class="result-block">
-                <summary>
-                  <span class="result-lang">${escapeHtml(fileLabel(item.name, translation.lang))}</span>
-                  <span class="result-actions">
-                    <mdui-button variant="text" data-result-download="${i}">${escapeHtml(t('download'))}</mdui-button>
-                    <mdui-button variant="text" data-result-delete="${i}">${escapeHtml(t('delete'))}</mdui-button>
-                  </span>
-                </summary>
-                <div class="pairs-container">
-                  ${translation.entries.filter(e => e.type === 'pair').map((e, j) => `
-                    <div class="pair-row">
-                      <code class="pair-key">${escapeHtml(e.key)}</code>
-                      <input type="text" class="pair-value" data-result="${i}" data-index="${j}" value="${escapeHtml(e.value)}">
-                    </div>
-                  `).join('')}
-                </div>
-              </details>
+              <mdui-collapse class="result-block">
+                <mdui-collapse-item value="result-${i}">
+                  <div slot="header" class="result-summary">
+                    <span class="result-lang">${escapeHtml(fileLabel(item.name, translation.lang))}</span>
+                    <span class="result-actions">
+                      <mdui-button variant="text" data-result-download="${i}">${escapeHtml(t('download'))}</mdui-button>
+                      <mdui-button variant="text" data-result-delete="${i}">${escapeHtml(t('delete'))}</mdui-button>
+                    </span>
+                  </div>
+                  <div class="pairs-container">
+                    ${translation.entries.filter(e => e.type === 'pair').map((e, j) => `
+                      <div class="pair-row">
+                        <code class="pair-key">${escapeHtml(e.key)}</code>
+                        <mdui-text-field class="pair-value" variant="outlined" data-result="${i}" data-index="${j}" value="${escapeHtml(e.value)}"></mdui-text-field>
+                      </div>
+                    `).join('')}
+                  </div>
+                </mdui-collapse-item>
+              </mdui-collapse>
             `).join('')}
           </div>
         </mdui-card>
@@ -151,12 +153,14 @@ export function renderWorkspace() {
       } else {
         parts.push(`<div class="scope-row muted">${escapeHtml(t('worldTextsHint'))}</div>`);
         const block = (key, list) => (list.length ? `
-          <details class="result-block">
-            <summary><span class="result-lang">${escapeHtml(t(key, { count: list.length }))}</span></summary>
-            <div class="pairs-container">
-              ${list.map((text) => `<div class="pair-row"><span class="pair-value readonly">${escapeHtml(text)}</span></div>`).join('')}
-            </div>
-          </details>` : '');
+          <mdui-collapse class="result-block">
+            <mdui-collapse-item value="${key}">
+              <div slot="header" class="result-summary"><span class="result-lang">${escapeHtml(t(key, { count: list.length }))}</span></div>
+              <div class="pairs-container">
+                ${list.map((text) => `<div class="pair-row"><span class="pair-value readonly">${escapeHtml(text)}</span></div>`).join('')}
+              </div>
+            </mdui-collapse-item>
+          </mdui-collapse>` : '');
         parts.push(block('worldTextsSigns', wt.signs));
         parts.push(block('worldTextsBooks', wt.books));
         parts.push(block('worldTextsNames', wt.names));
@@ -195,12 +199,13 @@ export function renderWorkspace() {
 
   // 翻译结果：单文件下载
   workspace.querySelectorAll('[data-result-download]').forEach(btn => {
-    btn.addEventListener('click', () => downloadResult(parseInt(btn.dataset.resultDownload)));
+    btn.addEventListener('click', (event) => { event.stopPropagation(); downloadResult(parseInt(btn.dataset.resultDownload)); });
   });
 
   // 翻译结果：删除
   workspace.querySelectorAll('[data-result-delete]').forEach(btn => {
-    btn.addEventListener('click', () => {
+    btn.addEventListener('click', (event) => {
+      event.stopPropagation();
       item.translations.splice(parseInt(btn.dataset.resultDelete), 1);
       markUnsaved();
       renderWorkspace();

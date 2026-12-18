@@ -25,7 +25,7 @@ mdui-top-app-bar mdui-button[icon-only] .material-symbols-outlined { width: 24px
 @keyframes spin { to { transform: rotate(360deg); } }
 /* 加载中：工作区内居中显示转圈动画 + 文案（世界数据库读取时出现，避免界面像卡死） */
 .loading-state { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; min-height: 220px; padding: 32px 16px; text-align: center; color: var(--muted); }
-.spinner { width: 34px; height: 34px; border: 3px solid var(--border); border-top-color: var(--primary); border-radius: 50%; animation: spin 1s linear infinite; }
+.spinner { width: 34px; height: 34px; }
 body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: var(--page-bg); color: var(--text); }
 mdui-top-app-bar { position: sticky; top: 0; display: flex; align-items: center; min-height: 72px; padding: 16px 34px; gap: 16px; background: var(--card-bg); }
 mdui-top-app-bar-title { min-width: 0; color: var(--primary); font-size: 23px; font-weight: 800; line-height: 1.2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -134,15 +134,13 @@ p, .muted { color: var(--muted); }
 .pairs-container { display: grid; gap: 8px; }
 .pair-row { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .pair-key { flex: 0 1 320px; min-width: 0; font-family: ui-monospace, Consolas, monospace; font-size: .85rem; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.pair-value { flex: 1; min-width: 0; padding: 7px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--page-bg); color: var(--text); font: inherit; }
-.pair-value:focus { outline: none; border-color: var(--primary); }
-/* 只读预览（世界深层文本）：用 span 呈现同款外观，允许任意断行，不可编辑 */
-.pair-value.readonly { display: block; cursor: default; overflow-wrap: anywhere; }
+.pair-value { flex: 1; min-width: 0; height: 40px; }
+/* 只读预览（世界深层文本）：用 span 呈现旧式边框外观，允许任意断行，不可编辑 */
+.pair-value.readonly { display: block; height: auto; padding: 7px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--page-bg); color: var(--text); font: inherit; cursor: default; overflow-wrap: anywhere; }
 /* 翻译结果列表：每种语言一个可折叠块 */
 .results-list { display: grid; gap: 10px; }
 .result-block { border: 1px solid var(--border); border-radius: 12px; min-width: 0; }
-.result-block > summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; cursor: pointer; list-style: none; flex-wrap: wrap; }
-.result-block > summary::-webkit-details-marker { display: none; }
+.result-block .result-summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; cursor: pointer; flex-wrap: wrap; }
 .result-lang { font-weight: 600; overflow-wrap: anywhere; }
 .result-actions { display: flex; align-items: center; gap: 4px; }
 /* 多语言打包下载行：文件名输入框 + 按钮 */

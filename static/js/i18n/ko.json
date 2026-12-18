@@ -1,6 +1,7 @@
 {
   "appTitle": "마인크래프트 베드락 에디션 언어 키 번역기",
   "footerFirst": "고지: 이 사이트는 Microsoft 및 Mojang과 어떠한 제휴 관계도 없습니다",
+  "footerOperated": "<a href=\"https://meowco.cn\" target=\"_blank\" rel=\"nofollow noopener\">MeowcoQAQ</a>가 운영합니다",
   "qqGroup": "QQ 그룹",
   "moreTools": "더 많은 도구",
   "github": "GitHub 저장소",
@@ -66,7 +67,7 @@
   "worldTextsEmpty": "월드 데이터베이스에서 추출할 텍스트를 찾지 못했습니다.",
   "worldTextsError": "월드 데이터베이스를 읽지 못했습니다: {reason}",
   "loading": "불러오는 중…",
-  "officialGlossaryTitle": "공식 Minecraft 용어(전 언어, 단어 단위 일치)",
+  "officialGlossaryTitle": "마인크래프트 공식 용어(전 언어, 단어 단위 일치)",
   "glossaryNote": "공식 용어는 Mojang bedrock-samples에서 추출했으며 29개 언어를 모두 지원해 대상 언어에 맞는 용어가 자동으로 적용됩니다. 아래 사용자 지정 용어가 공식 용어보다 우선하며 이 브라우저에 저장됩니다.",
   "addTerm": "용어 추가",
   "glossarySource": "원문",
