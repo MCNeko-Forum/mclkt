@@ -2,9 +2,9 @@
 
 **English** | [简体中文](readme/README_ZH_HANS.md) | [梗体中文](readme/README_ZH_MEME.md) | [繁體中文](readme/README_ZH_HANT.md) | [粵語](readme/README_YUE.md) | [日本語](readme/README_JA.md) | [한국어](readme/README_KO.md) | [Русский](readme/README_RU.md) | [Bahasa Indonesia](readme/README_ID.md) | [Deutsch](readme/README_DE.md)
 
-A pure frontend web tool: upload a Minecraft Bedrock Edition resource pack or language key file, and it automatically detects the `texts` folder and translates it into the target language. All file processing is done locally in your browser; nothing is uploaded to a server.
+**Online demo**: <https://www.mcneko.com/tools/rp-translator/>
 
-**Online**: <https://www.mcneko.com/tools/rp-translator/> (you can also deploy the static files in this repository to any HTTP/HTTPS server; an internet connection is required to load CDN dependencies and the translation service.)
+A pure frontend web tool: upload a Minecraft Bedrock Edition resource pack or language key file, and it automatically detects the `texts` folder and translates it into the target language. All file processing is done locally in your browser; nothing is uploaded to a server.
 
 ## Features
 

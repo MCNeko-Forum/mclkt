@@ -2,9 +2,9 @@
 
 [English](../README.md) | [简体中文](README_ZH_HANS.md) | [梗体中文](README_ZH_MEME.md) | [繁體中文](README_ZH_HANT.md) | [粵語](README_YUE.md) | [日本語](README_JA.md) | **한국어** | [Русский](README_RU.md) | [Bahasa Indonesia](README_ID.md) | [Deutsch](README_DE.md)
 
-순수 프론트엔드 웹 도구: Minecraft 베드락 에디션 리소스 팩 또는 언어 키 파일을 업로드하면 `texts` 폴더를 자동으로 인식하고 대상 언어로 번역합니다. 모든 파일 처리는 브라우저에서 로컬로 이루어지며 서버에 업로드하지 않습니다.
+**온라인 데모**: <https://www.mcneko.com/tools/rp-translator/>
 
-**온라인 사용**: <https://www.mcneko.com/tools/rp-translator/> (이 저장소의 정적 파일을 임의의 HTTP/HTTPS 서버에 배포하여 사용할 수도 있습니다. CDN 종속성과 번역 서비스를 불러오기 위해 인터넷 연결이 필요합니다.)
+순수 프론트엔드 웹 도구: Minecraft 베드락 에디션 리소스 팩 또는 언어 키 파일을 업로드하면 `texts` 폴더를 자동으로 인식하고 대상 언어로 번역합니다. 모든 파일 처리는 브라우저에서 로컬로 이루어지며 서버에 업로드하지 않습니다.
 
 ## 기능
 

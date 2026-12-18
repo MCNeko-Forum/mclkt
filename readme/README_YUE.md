@@ -2,9 +2,9 @@
 
 [English](../README.md) | [简体中文](README_ZH_HANS.md) | [梗体中文](README_ZH_MEME.md) | [繁體中文](README_ZH_HANT.md) | **粵語** | [日本語](README_JA.md) | [한국어](README_KO.md) | [Русский](README_RU.md) | [Bahasa Indonesia](README_ID.md) | [Deutsch](README_DE.md)
 
-純前端網頁工具：上傳 Minecraft 基岩版資源包或者語言鍵值檔案，自動認出 `texts` 資料夾再翻譯成目標語言。所有檔案處理都喺瀏覽器本地搞掂，唔會上傳去伺服器。
+**線上使用**：<https://www.mcneko.com/tools/rp-translator/>
 
-**線上使用**：<https://www.mcneko.com/tools/rp-translator/>（都可以將呢個倉庫嘅靜態檔案部署去任何 HTTP/HTTPS 伺服器度用；要連網載入 CDN 依賴同翻譯服務）
+純前端網頁工具：上傳 Minecraft 基岩版資源包或者語言鍵值檔案，自動認出 `texts` 資料夾再翻譯成目標語言。所有檔案處理都喺瀏覽器本地搞掂，唔會上傳去伺服器。
 
 ## 功能
 

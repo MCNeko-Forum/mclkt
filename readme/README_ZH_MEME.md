@@ -2,9 +2,9 @@
 
 [English](../README.md) | [简体中文](README_ZH_HANS.md) | **梗体中文** | [繁體中文](README_ZH_HANT.md) | [粵語](README_YUE.md) | [日本語](README_JA.md) | [한국어](README_KO.md) | [Русский](README_RU.md) | [Bahasa Indonesia](README_ID.md) | [Deutsch](README_DE.md)
 
-纯前端整活工具：把 Minecraft 基岩版资源包或者语言键值文件扔进来，自动认出 `texts` 文件夹然后翻译成目标语言。全程在浏览器本地处理，绝不往服务器上传半点东西。
+**在线使用**：<https://www.mcneko.com/tools/rp-translator/>
 
-**在线开整**：<https://www.mcneko.com/tools/rp-translator/>（也可以把仓库静态文件丢到随便一个 HTTP/HTTPS 服务器上用；需要联网加载 CDN 依赖和翻译服务）
+纯前端整活工具：把 Minecraft 基岩版资源包或者语言键值文件扔进来，自动认出 `texts` 文件夹然后翻译成目标语言。全程在浏览器本地处理，绝不往服务器上传半点东西。
 
 ## 功能
 

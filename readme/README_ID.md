@@ -2,9 +2,9 @@
 
 [English](../README.md) | [简体中文](README_ZH_HANS.md) | [梗体中文](README_ZH_MEME.md) | [繁體中文](README_ZH_HANT.md) | [粵語](README_YUE.md) | [日本語](README_JA.md) | [한국어](README_KO.md) | [Русский](README_RU.md) | **Bahasa Indonesia** | [Deutsch](README_DE.md)
 
-Alat web murni frontend: unggah resource pack Minecraft Bedrock Edition atau berkas kunci bahasa, lalu folder `texts` akan terdeteksi otomatis dan diterjemahkan ke bahasa target. Semua pemrosesan berkas dilakukan secara lokal di browser, tidak ada yang diunggah ke server.
+**Demo online**: <https://www.mcneko.com/tools/rp-translator/>
 
-**Penggunaan online**: <https://www.mcneko.com/tools/rp-translator/> (Anda juga dapat men-deploy berkas statis repositori ini ke server HTTP/HTTPS mana pun; diperlukan koneksi internet untuk memuat dependensi CDN dan layanan terjemahan.)
+Alat web murni frontend: unggah resource pack Minecraft Bedrock Edition atau berkas kunci bahasa, lalu folder `texts` akan terdeteksi otomatis dan diterjemahkan ke bahasa target. Semua pemrosesan berkas dilakukan secara lokal di browser, tidak ada yang diunggah ke server.
 
 ## Fitur
 

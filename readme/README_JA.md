@@ -2,9 +2,9 @@
 
 [English](../README.md) | [简体中文](README_ZH_HANS.md) | [梗体中文](README_ZH_MEME.md) | [繁體中文](README_ZH_HANT.md) | [粵語](README_YUE.md) | **日本語** | [한국어](README_KO.md) | [Русский](README_RU.md) | [Bahasa Indonesia](README_ID.md) | [Deutsch](README_DE.md)
 
-純フロントエンドの Web ツール：Minecraft 統合版のリソースパックまたは言語キーファイルをアップロードすると、`texts` フォルダを自動検出して対象言語に翻訳します。ファイル処理はすべてブラウザ内で完結し、サーバーにはアップロードされません。
+**オンラインデモ**：<https://www.mcneko.com/tools/rp-translator/>
 
-**オンライン版**：<https://www.mcneko.com/tools/rp-translator/>（本リポジトリの静的ファイルを任意の HTTP/HTTPS サーバーにデプロイして利用することもできます。CDN 依存と翻訳サービスを読み込むため、インターネット接続が必要です）
+純フロントエンドの Web ツール：Minecraft 統合版のリソースパックまたは言語キーファイルをアップロードすると、`texts` フォルダを自動検出して対象言語に翻訳します。ファイル処理はすべてブラウザ内で完結し、サーバーにはアップロードされません。
 
 ## 機能
 

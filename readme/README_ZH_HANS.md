@@ -2,9 +2,9 @@
 
 [English](../README.md) | **简体中文** | [梗体中文](README_ZH_MEME.md) | [繁體中文](README_ZH_HANT.md) | [粵語](README_YUE.md) | [日本語](README_JA.md) | [한국어](README_KO.md) | [Русский](README_RU.md) | [Bahasa Indonesia](README_ID.md) | [Deutsch](README_DE.md)
 
-纯前端网页工具：上传 Minecraft 基岩版资源包或语言键值文件，自动识别 `texts` 文件夹并翻译成目标语言。所有文件处理均在浏览器本地完成，不上传服务器。
+**在线使用**：<https://www.mcneko.com/tools/rp-translator/>
 
-**在线使用**：<https://www.mcneko.com/tools/rp-translator/>（也可将本仓库静态文件部署到任意 HTTP/HTTPS 服务器访问；需联网加载 CDN 依赖与翻译服务）。
+纯前端网页工具：上传 Minecraft 基岩版资源包或语言键值文件，自动识别 `texts` 文件夹并翻译成目标语言。所有文件处理均在浏览器本地完成，不上传服务器。
 
 ## 功能
 

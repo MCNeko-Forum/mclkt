@@ -2,9 +2,9 @@
 
 [English](../README.md) | [简体中文](README_ZH_HANS.md) | [梗体中文](README_ZH_MEME.md) | [繁體中文](README_ZH_HANT.md) | [粵語](README_YUE.md) | [日本語](README_JA.md) | [한국어](README_KO.md) | [Русский](README_RU.md) | [Bahasa Indonesia](README_ID.md) | **Deutsch**
 
-Reines Frontend-Webtool: Lade ein Minecraft-Bedrock-Edition-Ressourcenpaket oder eine Sprachschlüsseldatei hoch, und der `texts`-Ordner wird automatisch erkannt und in die Zielsprache übersetzt. Die gesamte Dateiverarbeitung findet lokal in deinem Browser statt – nichts wird auf einen Server hochgeladen.
+**Online-Demo**: <https://www.mcneko.com/tools/rp-translator/>
 
-**Online verwenden**: <https://www.mcneko.com/tools/rp-translator/> (Du kannst die statischen Dateien dieses Repositories auch auf einem beliebigen HTTP-/HTTPS-Server bereitstellen; für CDN-Abhängigkeiten und den Übersetzungsdienst ist eine Internetverbindung erforderlich.)
+Reines Frontend-Webtool: Lade ein Minecraft-Bedrock-Edition-Ressourcenpaket oder eine Sprachschlüsseldatei hoch, und der `texts`-Ordner wird automatisch erkannt und in die Zielsprache übersetzt. Die gesamte Dateiverarbeitung findet lokal in deinem Browser statt – nichts wird auf einen Server hochgeladen.
 
 ## Funktionen
 
