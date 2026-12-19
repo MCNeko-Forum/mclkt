@@ -8,3 +8,28 @@ serve.mjs
 # 打包产物
 *.7z
 *.zip
+
+# 测试相关文件（禁止提交）
+/tests/
+/test/
+/__tests__/
+*.test.*
+*.spec.*
+playwright.config.*
+cypress.config.*
+test-results/
+playwright-report/
+coverage/
+
+# 内部方案文档（线上用不到）
+/需求文档.md
+/世界LevelDB内容翻译方案.md
+
+# 其他临时产物
+*.rar
+*.bak
+*.orig
+*.log
+node_modules/
+.DS_Store
+Thumbs.db
