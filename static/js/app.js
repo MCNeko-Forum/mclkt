@@ -25,4 +25,5 @@ import './translate/engine.js';
 import './ui/workspace.js';
 import './ui/selects.js';
 import './ui/glossary.js';
+import './meme-credit.js';
 import './app/bootstrap.js';
